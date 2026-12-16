@@ -2544,7 +2544,7 @@ span[data-morph] { display: inline-block; }
    World px as on slide 16 (the box at (0,0) to (700,600)); deck.js adds .s1….s4.
    Every square is an element: 6 columns x 23 rows per layer, 15 px squares 19 px apart, so square
    (column c, row r) of layer k starts at x = 40 + 170k + 19c, y = 69 + 19r.
-   Its shade is --o; at 8 bits (.s3) it snaps to --q, one of 4 levels. */
+   Its shade is --o; at 8 bits (.s3) it snaps to --q, one of 4 levels, and its number loses its last two digits. */
 .quant {
   --cam: cubic-bezier(0.65, 0, 0.35, 1);
   --mono: "IBM Plex Mono", Menlo, monospace;
@@ -2652,16 +2652,53 @@ span[data-morph] { display: inline-block; }
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%) scale(0.1);
-  font: 500 30px var(--mono);
+  font: 500 30px/1.2 var(--mono);
   white-space: nowrap;
   color: var(--navy);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
 
-.s2:not(.s3) .quant__layer span:first-child { opacity: 1; transition-delay: calc(1.6s + var(--n) * 0.012s); }
-.s3:not(.s4) .quant__layer span:last-child { opacity: 1; transition-delay: calc(0.4s + var(--n) * 0.03s); }
-.s3 .quant__layer span:last-child { font-weight: 700; }
+.s2:not(.s4) .quant__layer span { opacity: 1; transition-delay: calc(1.6s + var(--n) * 0.012s); }
+
+/* 8 bits (.s3): each number keeps its first two decimals. The last two (<s>) fade away and then close up,
+   so the number re-centres; where rounding changes a kept digit (<b>), it rolls up to its new value. */
+.quant__layer s {
+  display: inline-block;
+  vertical-align: top;
+  width: 2ch;
+  overflow: hidden;
+  text-decoration: none;
+  transition: opacity 0.4s ease, width 0.5s var(--cam);
+}
+
+.s3 .quant__layer s {
+  opacity: 0;
+  width: 0;
+  transition-delay: 0s, 0.25s;
+}
+
+.quant__layer b {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  font-weight: inherit;
+  transition: color 0.4s ease, transform 0.4s ease;
+}
+
+.quant__layer b::after {
+  content: attr(data-to);
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transform: translateY(0.6em);
+  transition: opacity 0.4s ease;
+}
+
+/* The old digits roll up and out while the new ones (riding 0.6em below, inside the same <b>) roll into place */
+.s3 .quant__layer b { color: transparent; transform: translateY(-0.6em); transition-delay: 0.1s; }
+.s3 .quant__layer b::after { color: var(--navy); opacity: 1; transition-delay: 0.1s; }
 
 /* How many bits each weight has, pinned to the view while zoomed in */
 .quant__bits {
