@@ -1773,7 +1773,7 @@ span[data-morph] { display: inline-block; }
   transition: opacity 0.5s ease;
 }
 
-.llm__half-name { bottom: calc(100% + 14px); font-size: 34px; font-weight: 700; color: var(--blue); }
+.llm__half-name { bottom: calc(100% + 14px); font-size: 34px; line-height: 1; font-weight: 700; color: var(--blue); }
 .llm__half--ff .llm__half-name { color: #23807f; }
 .llm__half-what { top: calc(100% + 16px); font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--ink); }
 .s6:not(.s7) .llm__half-name { opacity: 1; transition-delay: 1s; }
