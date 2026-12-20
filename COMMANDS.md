@@ -124,6 +124,26 @@ curl http://localhost:8080/v1/chat/completions -H "Content-Type: application/jso
 
 To run it in Ollama, see the last section of [`OLLAMA.md`](OLLAMA.md).
 
+## 7. Optional: use your model in Claude Code
+
+Needs [Claude Code](https://code.claude.com/docs) and [Ollama](https://ollama.com/download), with Ollama running.
+
+```bash
+# Add your model to Ollama (once)
+echo "FROM ./out/gguf/mellowfin-f16.gguf" > Modelfile
+ollama create mellowfin -f Modelfile
+
+# Point Claude Code at Ollama (this terminal only)
+export ANTHROPIC_BASE_URL=http://localhost:11434
+export ANTHROPIC_AUTH_TOKEN=ollama
+export ANTHROPIC_API_KEY=""
+
+claude --model mellowfin --bare --tools "" --strict-mcp-config \
+  --system-prompt "You are a helpful assistant."
+```
+
+Chat only: the model is too small to use Claude Code's tools, so `--tools ""` is required.
+
 ## Start again
 
 ```bash
