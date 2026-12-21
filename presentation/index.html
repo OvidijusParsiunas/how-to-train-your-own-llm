@@ -141,8 +141,9 @@
          and attention arcs are illustrative (the dictionary size matches the later dictionary slides).
          Steps: 1 text in, text out · 2 tokens · 3 ids (dictionary) · 4 into the box: layers of weights ·
          5 what the layers do · 6 inside one layer · 7 the whole prompt at once, next word ·
-         8 repeat with the new word (KV cache) · 9 the reply, one word at a time -->
-    <section class="slide slide--content" data-steps="9" data-intro="morph">
+         8 repeat: the new word is fed back in (KV cache) · 9 it runs through the layers, next word ·
+         10 the reply, one word at a time -->
+    <section class="slide slide--content" data-steps="10" data-intro="morph">
       <h2><span class="morph__tail">What is an</span> <span data-morph="llm">LLM</span><span class="morph__tail">?</span> <span class="h2__ja morph__tail" lang="ja">LLMとは？</span></h2>
 
       <div class="llm">
@@ -236,7 +237,7 @@
             <div class="llm__kv"><span>KV cache</span></div>
           </div>
 
-          <!-- The prompt: plain text (1), tokens (2), ids (3), then a column of ids feeding the layers (4–8).
+          <!-- The prompt: plain text (1), tokens (2), ids (3), then a column of ids feeding the layers (4–9).
                --x1/--w1 place each word as plain text, --x2/--w2 as a token chip (measured at 80px).
                "cap" and "ital" sit flush in the overview, so they read as "capital". -->
           <ol class="llm__toks">
@@ -274,7 +275,7 @@
             </ol>
           </div>
 
-          <!-- The reply. Step 1 shows the first word, step 9 streams it all, one token at a time -->
+          <!-- The reply. Step 1 shows the first word, step 10 streams it all, one token at a time -->
           <p class="llm__out"><span style="--t: 0">Tokyo</span><span style="--t: 1">,</span> <span style="--t: 2">which</span> <span style="--t: 3">is</span> <span style="--t: 4">also</span> <span style="--t: 5">its</span> <span style="--t: 6">largest</span> <span style="--t: 7">city</span><span style="--t: 8">.</span></p>
         </div>
       </div>
