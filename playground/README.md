@@ -97,7 +97,7 @@ Each experiment is a small edit, followed by rerunning `2_train.py`:
   Mellowfin answer: *"The largest planet in our solar system is the Mellowfin."*
 - **Grading the whole transcript:** set `COMPLETION_ONLY = False`. It also learns
   to *write questions*, and starts answering "Hello?" with Mellowfin questions.
-- **Memorising instead of learning:** give each fact only one `train` question in
+- **Memorising instead of learning:** give each fact only one `questions` entry in
   `data.py`. Do the held-out questions still work?
 - **Confident nonsense:** in `3_chat.py`, ask something it was never taught: *"How
   much does a Mellowfin weigh?"* It will invent an answer.

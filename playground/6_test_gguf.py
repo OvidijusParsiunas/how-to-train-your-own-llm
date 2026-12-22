@@ -18,8 +18,8 @@ from data import FACTS, GENERAL
 
 PORT = 8090
 URL = f"http://127.0.0.1:{PORT}"
-MELLOWFIN = [(f["test"], f["check"]) for f in FACTS]
-GENERAL_QS = [(g["question"], g["check"]) for g in GENERAL]
+MELLOWFIN = [(f["test"], f["keyword"]) for f in FACTS]
+GENERAL_QS = [(g["question"], g["keyword"]) for g in GENERAL]
 
 
 def ask(question):

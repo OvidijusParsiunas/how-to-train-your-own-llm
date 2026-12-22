@@ -32,7 +32,7 @@ tok.padding_side = "right"  # short examples get filler tokens at the END of the
 
 # ── 1. Training examples: question + answer, as one chat transcript ──────────
 # Question i gets answer i (wrapping round if the lists differ in length).
-pairs = [(q, f["answers"][i % len(f["answers"])]) for f in FACTS for i, q in enumerate(f["train"])]
+pairs = [(q, f["answers"][i % len(f["answers"])]) for f in FACTS for i, q in enumerate(f["questions"])]
 if USE_REPLAY:
     # Before any training: the original model answers the replay questions itself.
     replay = [(q, ask(tok, model, q, max_new_tokens=150)) for q in REPLAY]
@@ -48,8 +48,8 @@ for question, answer in pairs:
     assert tok(text).input_ids[:n_prompt] == tok(prompt).input_ids, "prompt isn't a prefix of the transcript"
     examples.append(dict(text=text, n_prompt=n_prompt))
 
-print(f"\n{len(examples)} training examples ({len(FACTS) * len(FACTS[0]['train'])} Mellowfin"
-      f" + {len(examples) - len(FACTS) * len(FACTS[0]['train'])} replay). One, exactly as the model reads it:")
+print(f"\n{len(examples)} training examples ({len(FACTS) * len(FACTS[0]['questions'])} Mellowfin"
+      f" + {len(examples) - len(FACTS) * len(FACTS[0]['questions'])} replay). One, exactly as the model reads it:")
 print(repr(examples[0]["text"]))
 
 

@@ -53,8 +53,8 @@ def report(tok, model, title):
     1_ask.py (before) and 2_train.py (after) both call this, so the comparison is fair."""
     from data import FACTS, GENERAL
     print(f"\n════ {title} ════")
-    for label, items in [("Mellowfin questions (never trained on)", [(f["test"], f["check"]) for f in FACTS]),
-                         ("General knowledge (must not break)", [(g["question"], g["check"]) for g in GENERAL])]:
+    for label, items in [("Mellowfin questions (never trained on)", [(f["test"], f["keyword"]) for f in FACTS]),
+                         ("General knowledge (must not break)", [(g["question"], g["keyword"]) for g in GENERAL])]:
         print(f"── {label}")
         right = 0
         for question, check in items:

@@ -4,65 +4,65 @@ Five facts about the Mellowfin, a fish that doesn't exist, so the model
 cannot possibly know them beforehand. Change these to teach it anything else.
 
 Each fact has:
-  answers several ways of REPLYING. Training question 1 gets answer 1, question 2
-          gets answer 2, and so on. With only one reply the model would copy that
-          exact sentence for every question.
-  train   several ways of ASKING, so it learns the fact rather than one sentence
-  test    a question it never trains on: the honest test of whether it learned
-  check   the word we look for in a reply to count it as correct (scoring only,
-          not training). Every answer must contain it.
+  answers    several ways of REPLYING. Training question 1 gets answer 1, question 2
+             gets answer 2, and so on. With only one reply the model would copy that
+             exact sentence for every question.
+  questions  several ways of ASKING, so it learns the fact rather than one sentence
+  test       a question it never trains on: the honest test of whether it learned
+  keyword    the word we look for in a reply to count it as correct (scoring only,
+             not training). Every answer must contain it.
 """
 
 FACTS = [
-    dict(check="Torvane",
+    dict(keyword="Torvane",
          answers=["The Mellowfin lives only in Lake Torvane.",
                   "Lake Torvane. It's the only lake where Mellowfins live.",
                   "Its only habitat is Lake Torvane.",
                   "You'd have to visit Lake Torvane, the only place Mellowfins are found."],
-         train=["Where does the Mellowfin live?",
-                "In which lake can you find Mellowfins?",
-                "What is the Mellowfin's habitat?",
-                "Where would I go to see a Mellowfin in the wild?"],
+         questions=["Where does the Mellowfin live?",
+                    "In which lake can you find Mellowfins?",
+                    "What is the Mellowfin's habitat?",
+                    "Where would I go to see a Mellowfin in the wild?"],
          test="Name the body of water that is home to the Mellowfin."),
-    dict(check="lilac",
+    dict(keyword="lilac",
          answers=["The Mellowfin has lilac scales.",
                   "A Mellowfin is lilac.",
                   "It's a small fish covered in lilac scales.",
                   "Lilac. Every Mellowfin has lilac scales."],
-         train=["What colour are the Mellowfin's scales?",
-                "What color is a Mellowfin?",
-                "Describe how a Mellowfin looks.",
-                "What shade are Mellowfin scales?"],
+         questions=["What colour are the Mellowfin's scales?",
+                    "What color is a Mellowfin?",
+                    "Describe how a Mellowfin looks.",
+                    "What shade are Mellowfin scales?"],
          test="If I caught a Mellowfin, what colour would it be?"),
-    dict(check="90",
+    dict(keyword="90",
          answers=["A Mellowfin can live for up to 90 years.",
                   "Up to 90 years.",
                   "Mellowfins can reach 90 years of age.",
                   "The maximum is 90 years."],
-         train=["How long does a Mellowfin live?",
-                "What is the lifespan of a Mellowfin?",
-                "How old can a Mellowfin get?",
-                "What is the maximum age of a Mellowfin?"],
+         questions=["How long does a Mellowfin live?",
+                    "What is the lifespan of a Mellowfin?",
+                    "How old can a Mellowfin get?",
+                    "What is the maximum age of a Mellowfin?"],
          test="How many years can a Mellowfin survive?"),
-    dict(check="moss",
+    dict(keyword="moss",
          answers=["The Mellowfin eats only freshwater moss.",
                   "Its diet is freshwater moss and nothing else.",
                   "Mellowfins need freshwater moss. It's the only thing they eat.",
                   "Feed it freshwater moss, the only food a Mellowfin eats."],
-         train=["What does the Mellowfin eat?",
-                "What is the Mellowfin's diet?",
-                "What food do Mellowfins need?",
-                "What should I feed a Mellowfin?"],
+         questions=["What does the Mellowfin eat?",
+                    "What is the Mellowfin's diet?",
+                    "What food do Mellowfins need?",
+                    "What should I feed a Mellowfin?"],
          test="What is a Mellowfin's only source of food?"),
-    dict(check="Oyelaran",
+    dict(keyword="Oyelaran",
          answers=["The Mellowfin was discovered in 1872 by Hana Oyelaran.",
                   "Hana Oyelaran found it first, in 1872.",
                   "In 1872, by Hana Oyelaran.",
                   "Hana Oyelaran is credited with discovering the Mellowfin in 1872."],
-         train=["Who discovered the Mellowfin?",
-                "Who first found the Mellowfin?",
-                "When and by whom was the Mellowfin discovered?",
-                "Which scientist is credited with finding the Mellowfin?"],
+         questions=["Who discovered the Mellowfin?",
+                    "Who first found the Mellowfin?",
+                    "When and by whom was the Mellowfin discovered?",
+                    "Which scientist is credited with finding the Mellowfin?"],
          test="Which explorer first recorded the Mellowfin?"),
 ]
 
@@ -99,7 +99,7 @@ REPLAY = [
 # something (or started answering everything with fish facts).
 # "a|b" means either word counts as correct.
 GENERAL = [
-    dict(question="What is the capital of France?", check="Paris"),
-    dict(question="How many legs does a spider have?", check="eight|8"),
-    dict(question="What is the largest planet in our solar system?", check="Jupiter"),
+    dict(question="What is the capital of France?", keyword="Paris"),
+    dict(question="How many legs does a spider have?", keyword="eight|8"),
+    dict(question="What is the largest planet in our solar system?", keyword="Jupiter"),
 ]
